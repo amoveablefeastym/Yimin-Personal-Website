@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">About</a></li>
+                <li><a href="/learning">Learning Publicly</a></li>
+                <li><a href="/projects">Projects</a></li>
+                <li><a href="/funsies">Funsies</a></li>
+                <li><a href="/blogs">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+         <script>
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 50; // Require 50px of upward scroll to show navbar
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            header.classList.remove('scroll-up');
+            header.classList.remove('scroll-down');
+            return;
+        }
+        
+        const scrollDiff = currentScroll - lastScroll;
+        
+        if (scrollDiff > scrollThreshold) {
+            // Scrolling down significantly
+            header.classList.remove('scroll-up');
+            header.classList.add('scroll-down');
+            lastScroll = currentScroll;
+        } else if (scrollDiff < -scrollThreshold) {
+            // Scrolling up significantly
+            header.classList.remove('scroll-down');
+            header.classList.add('scroll-up');
+            lastScroll = currentScroll;
+        }
+    });
+    </script>
+    <main>
+        <%- body %>
+    </main>
+    <footer>
+        <p>&copy; <%= new Date().getFullYear() %> Yimin's Blog</p>
+    </footer>
+    <script src="/js/main.js"></script>
+</body>
+</html>

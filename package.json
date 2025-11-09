@@ -1,0 +1,25 @@
+{
+  "name": "minimalistic-blog",
+  "version": "1.0.0",
+  "description": "A minimalistic blog website featuring various sections including About, Learning Publicly, Projects, Funsies, and Blogs.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.6",
+    "express": "^4.17.1",
+    "express-ejs-layouts": "^2.5.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.7"
+  },
+  "keywords": [
+    "blog",
+    "minimalistic",
+    "website"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
